@@ -1,0 +1,70 @@
+
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local player = Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+
+local autoDuel = false
+
+-- GUI
+local gui = Instance.new("ScreenGui")
+gui.Name = "KC"
+gui.ResetOnSpawn = false
+gui.Parent = player:WaitForChild("PlayerGui")
+
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(0,260,0,110)
+frame.Position = UDim2.new(0.5,-130,0.08,0)
+frame.BackgroundColor3 = Color3.fromRGB(20,20,24)
+frame.Active = true
+frame.Draggable = true
+frame.Parent = gui
+
+local corner = Instance.new("UICorner")
+corner.CornerRadius = UDim.new(0,12)
+corner.Parent = frame
+
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1,0,0,30)
+title.BackgroundTransparency = 1
+title.Font = Enum.Font.LuckiestGuy
+title.Text = "KC AUTO DUEL"
+title.TextSize = 18
+title.TextColor3 = Color3.fromRGB(235,235,240)
+title.Parent = frame
+
+local button = Instance.new("TextButton")
+button.Size = UDim2.new(0,220,0,40)
+button.Position = UDim2.new(0.5,-110,0,55)
+button.BackgroundColor3 = Color3.fromRGB(30,30,35)
+button.TextColor3 = Color3.fromRGB(255,255,255)
+button.Font = Enum.Font.GothamBold
+button.TextSize = 16
+button.Text = "AUTO DUEL: OFF"
+button.Parent = frame
+
+local btnCorner = Instance.new("UICorner")
+btnCorner.CornerRadius = UDim.new(0,10)
+btnCorner.Parent = button
+
+-- Toggle
+button.MouseButton1Click:Connect(function()
+	autoDuel = not autoDuel
+	
+	if autoDuel then
+		button.Text = "AUTO DUEL: ON"
+	else
+		button.Text = "AUTO DUEL: OFF"
+	end
+end)
+
+-- Example loop (replace with duel logic for your game)
+RunService.Heartbeat:Connect(function()
+	if autoDuel then
+		local char = player.Character
+		if char and char:FindFirstChild("Humanoid") then
+			-- placeholder auto action
+			char.Humanoid:ChangeState(Enum.HumanoidStateType.Jumping)
+		end
+	end
+end)
